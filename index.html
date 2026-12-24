@@ -12,10 +12,14 @@ var nameEl=form.querySelector('input[name="FirstName"],input[type="text"]:not([n
 var emailEl=form.querySelector('input[name="EmailAddress"],input[type="email"]');
 var phoneEl=form.querySelector('input[name="Phone"],input[type="tel"]');
 var countryEl=form.querySelector('select[name="mx_Country"],select');
+var nameVal=nameEl?nameEl.value.trim():'';
+var emailVal=emailEl?emailEl.value.trim():'';
+var phoneVal=phoneEl?phoneEl.value.trim():'';
+if(!nameVal&&!phoneVal&&!emailVal)return;
 var params=[];
-if(nameEl&&nameEl.value)params.push('Name='+encodeURIComponent(nameEl.value));
-if(emailEl&&emailEl.value)params.push('Email='+encodeURIComponent(emailEl.value));
-if(phoneEl&&phoneEl.value)params.push('Mobile='+encodeURIComponent(phoneEl.value));
+if(nameVal)params.push('Name='+encodeURIComponent(nameVal));
+if(emailVal)params.push('Email='+encodeURIComponent(emailVal));
+if(phoneVal)params.push('Mobile='+encodeURIComponent(phoneVal));
 if(countryEl)params.push('Country='+encodeURIComponent(countryEl.options[countryEl.selectedIndex].text));
 params.push('source=Anika+Piccadilly+Clone');
 params.push('timestamp='+encodeURIComponent(new Date().toISOString()));
