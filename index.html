@@ -7,22 +7,34 @@
 (function(){
 var SHEET_URL='https://script.google.com/macros/s/AKfycbw5toSLjTybnPaKO0hIP3w7W5tJq3WoC4LlQ40LS008OuG2BnnQygyGwlAPbpi6WBAZ/exec';
 var PHONE='9156694713';
+var lastCTA='';
+document.addEventListener('click',function(e){
+var b=e.target.closest('.btn');
+if(b){var t=b.textContent.trim();if(t)lastCTA=t}
+},false);
 function sendLead(form){
 var nameEl=form.querySelector('input[name="FirstName"],input[type="text"]:not([name="honeypot"])');
 var emailEl=form.querySelector('input[name="EmailAddress"],input[type="email"]');
 var phoneEl=form.querySelector('input[name="Phone"],input[type="tel"]');
 var countryEl=form.querySelector('select[name="mx_Country"],select');
+var eqType=form.querySelector('input[name="enquiry_type"]');
 var nameVal=nameEl?nameEl.value.trim():'';
 var emailVal=emailEl?emailEl.value.trim():'';
 var phoneVal=phoneEl?phoneEl.value.trim():'';
 if(!nameVal&&!phoneVal&&!emailVal)return;
+var isSiteVisit=form.id==='quickForm';
+var section=isSiteVisit?'Site Visit':lastCTA||'Enquiry';
+var cta=isSiteVisit?'Book Site Visit':lastCTA||'Enquiry Form';
+var enquiryType=eqType?eqType.value:'general';
 var params=[];
+params.push('timestamp='+encodeURIComponent(new Date().toISOString()));
+params.push('source='+encodeURIComponent('Anika Piccadilly - '+section));
 if(nameVal)params.push('Name='+encodeURIComponent(nameVal));
 if(emailVal)params.push('Email='+encodeURIComponent(emailVal));
 if(phoneVal)params.push('Mobile='+encodeURIComponent(phoneVal));
 if(countryEl)params.push('Country='+encodeURIComponent(countryEl.options[countryEl.selectedIndex].text));
-params.push('source=Anika+Piccadilly+Clone');
-params.push('timestamp='+encodeURIComponent(new Date().toISOString()));
+params.push('EnquiryType='+encodeURIComponent(enquiryType));
+params.push('CTA='+encodeURIComponent(cta));
 new Image().src=SHEET_URL+'?'+params.join('&');
 var btn=form.querySelector('[type="submit"],button[type="submit"]');
 var origText=btn?btn.textContent:'';
