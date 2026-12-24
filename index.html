@@ -8,9 +8,15 @@
 var SHEET_URL='https://script.google.com/macros/s/AKfycbw5toSLjTybnPaKO0hIP3w7W5tJq3WoC4LlQ40LS008OuG2BnnQygyGwlAPbpi6WBAZ/exec';
 var PHONE='9156694713';
 function sendLead(form){
-var fd=new FormData(form);
+var nameEl=form.querySelector('input[name="FirstName"],input[type="text"]:not([name="honeypot"])');
+var emailEl=form.querySelector('input[name="EmailAddress"],input[type="email"]');
+var phoneEl=form.querySelector('input[name="Phone"],input[type="tel"]');
+var countryEl=form.querySelector('select[name="mx_Country"],select');
 var params=[];
-fd.forEach(function(v,k){params.push(encodeURIComponent(k)+'='+encodeURIComponent(v))});
+if(nameEl&&nameEl.value)params.push('Name='+encodeURIComponent(nameEl.value));
+if(emailEl&&emailEl.value)params.push('Email='+encodeURIComponent(emailEl.value));
+if(phoneEl&&phoneEl.value)params.push('Mobile='+encodeURIComponent(phoneEl.value));
+if(countryEl)params.push('Country='+encodeURIComponent(countryEl.options[countryEl.selectedIndex].text));
 params.push('source=Anika+Piccadilly+Clone');
 params.push('timestamp='+encodeURIComponent(new Date().toISOString()));
 new Image().src=SHEET_URL+'?'+params.join('&');
