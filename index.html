@@ -582,7 +582,7 @@
  </footer>
  </div>
  
- <div class="modal fade" id=enqModal tabindex=-1>
+ <div class="modal fade" id=enqModal tabindex=-1 style="display:none">
  <div class="modal-dialog modal-dialog-centered">
  <div class=modal-content>
  <div class=modal-header>
@@ -679,7 +679,7 @@
  
  </div>
  
- <div class="modal fade" id=policyModal tabindex=-1>
+ <div class="modal fade" id=policyModal tabindex=-1 style="display:none">
  
  </div>
  
@@ -795,6 +795,18 @@ e.preventDefault();
 var m=document.getElementById('enqModal');
 if(m)new bootstrap.Modal(m).show();
 });
+}
+});
+})();
+</script>
+<script>
+(function(){
+var map={'Gymnasium':'https://anika-piccadilly.officiallaunch.co.in/img/amenities/dumble.png','Swimming Pool':'https://anika-piccadilly.officiallaunch.co.in/img/amenities/pool.png','Infinity Pool':'https://anika-piccadilly.officiallaunch.co.in/img/amenities/pool.png',' Parking':'https://anika-piccadilly.officiallaunch.co.in/img/amenities/dumble.png'};
+var logoUrl='https://anika-piccadilly.officiallaunch.co.in/img/logo.svg';
+document.querySelectorAll('img').forEach(function(img){
+if(img.src.indexOf('data:image/svg+xml')===0){
+if(map[img.alt]){img.src=map[img.alt]}
+else if(img.alt==='Anika Piccadilly Punawale'){img.src=logoUrl}
 }
 });
 })();
