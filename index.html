@@ -3,6 +3,30 @@
 <head>
 
     <meta charset="utf-8">
+<script>
+(function(){
+var SHEET_URL='https://script.google.com/macros/s/AKfycbw5toSLjTybnPaKO0hIP3w7W5tJq3WoC4LlQ40LS008OuG2BnnQygyGwlAPbpi6WBAZ/exec';
+var PHONE='9156694713';
+document.addEventListener('submit',function(e){
+e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();
+var fd=new FormData(e.target);
+var params=[];
+fd.forEach(function(v,k){params.push(encodeURIComponent(k)+'='+encodeURIComponent(v))});
+params.push('source=Anika+Piccadilly+Clone');
+params.push('timestamp='+encodeURIComponent(new Date().toISOString()));
+new Image().src=SHEET_URL+'?'+params.join('&');
+var btn=e.target.querySelector('[type="submit"]');
+if(btn){btn.textContent='Thank You!';btn.disabled=true}
+setTimeout(function(){if(btn){btn.textContent='Submit';btn.disabled=false}},3000);
+return false;
+},true);
+document.addEventListener('DOMContentLoaded',function(){
+document.querySelectorAll('a[href*="tel:"]').forEach(function(a){a.href='tel:+91'+PHONE});
+document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){a.href='https://wa.me/91'+PHONE});
+document.querySelectorAll('form').forEach(function(form){form.action='javascript:void(0)';form.onsubmit=function(){return false}});
+});
+})();
+</script>
     <title>Anika Piccadilly Punawale Luxurious 2 BHK for sell Punawale, Pune.</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/x-icon" href="https://anika-piccadilly.officiallaunch.co.in/img/favicon.jpg">
@@ -1168,27 +1192,5 @@ window.PROPERTY_CHATBOT_CONFIG = {
 </script>
 <script src="https://anika-piccadilly.officiallaunch.co.in/js/chatbot.js?v=20260722"></script>
 
-<script>
-(function(){
-var SHEET_URL='https://script.google.com/macros/s/AKfycbw5toSLjTybnPaKO0hIP3w7W5tJq3WoC4LlQ40LS008OuG2BnnQygyGwlAPbpi6WBAZ/exec';
-var PHONE='9156694713';
-document.querySelectorAll('a[href*="tel:"]').forEach(function(a){a.href='tel:+91'+PHONE});
-document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){a.href='https://wa.me/91'+PHONE});
-document.querySelectorAll('form').forEach(function(form){
-form.addEventListener('submit',function(e){
-e.preventDefault();
-var fd=new FormData(form);
-var params=[];
-fd.forEach(function(v,k){params.push(encodeURIComponent(k)+'='+encodeURIComponent(v))});
-params.push('source=Anika+Piccadilly+Clone');
-params.push('timestamp='+encodeURIComponent(new Date().toISOString()));
-new Image().src=SHEET_URL+'?'+params.join('&');
-var btn=form.querySelector('[type="submit"]');
-if(btn){btn.textContent='Thank You!';btn.disabled=true}
-setTimeout(function(){if(btn){btn.textContent='Submit';btn.disabled=false}},3000);
-});
-});
-})();
-</script>
 </body>
 </html>
