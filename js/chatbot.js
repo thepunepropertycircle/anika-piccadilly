@@ -138,7 +138,7 @@
     }
 
     function isValidPhone(value) {
-        return /^[6-9][0-9]{9}$/.test(text(value).trim());
+        return /^(?!(\d)\1{9})[6-9][0-9]{9}$/.test(text(value).trim());
     }
 
     function handle(value) {
@@ -214,7 +214,7 @@
         params.push('CTA=Chatbot');
         var choice = (state.service || '') + (state.config ? ' - ' + state.config : '');
         if (choice) params.push('ChatbotChoice=' + encodeURIComponent(choice));
-        new Image().src = SHEET_URL + '?' + params.join('&');
+        fetch(SHEET_URL + '?' + params.join('&'), { mode: 'no-cors', keepalive: true }).catch(function () {});
     }
 
     function startChat() {

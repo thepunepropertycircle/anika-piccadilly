@@ -35,7 +35,7 @@ var PHONE='9156694713';
 var lastCTA='';
 document.addEventListener('click',function(e){
 var b=e.target.closest('.btn');
-if(b){var t=b.textContent.trim();if(t)lastCTA=t}
+if(b&&b.getAttribute('type')!=='submit'){var t=b.textContent.trim();if(t)lastCTA=t}
 },false);
 function sendLead(form){
 var nameEl=form.querySelector('input[name="FirstName"],input[type="text"]:not([name="honeypot"])');
@@ -60,26 +60,44 @@ if(phoneVal)params.push('Mobile='+encodeURIComponent(phoneVal));
 if(countryEl)params.push('Country='+encodeURIComponent(countryEl.options[countryEl.selectedIndex].text));
 params.push('EnquiryType='+encodeURIComponent(enquiryType));
 params.push('CTA='+encodeURIComponent(cta));
-new Image().src=SHEET_URL+'?'+params.join('&');
-var btn=form.querySelector('[type="submit"],button[type="submit"]');
-if(btn){btn.textContent='Submitted!';btn.disabled=true}
-setTimeout(function(){window.location.href='/thank-you';},600);
+var btn=form.querySelector('[type="submit"]');
+var label=form.querySelector('#submitText')||btn;
+btn.disabled=true;label.textContent='Submitting...';
+// keepalive lets the request finish after we leave, so a slow reply only holds the visitor for 3s
+Promise.race([
+fetch(SHEET_URL+'?'+params.join('&'),{mode:'no-cors',keepalive:true}),
+new Promise(function(done){setTimeout(done,3000)})
+]).then(function(){window.location.href='/thank-you'},function(){
+btn.disabled=false;label.textContent='Not sent. Tap to try again';
+});
+}
+function setRules(form){
+var name=form.elements.FirstName,email=form.elements.EmailAddress,phone=form.elements.Phone,country=form.elements.mx_Country;
+if(!phone)return;
+name.pattern='.*\\p{L}.*';name.title='Please enter your name';
+email.pattern='[^@\\s]+@[^@\\s]+\\.[^@\\s]+';email.title='Please enter a full email address, like name@example.com';
+function phoneRule(){
+var india=country.value==='India'||!country.value;
+var digits=phone.value.replace(/\D/g,'');
+if(india)digits=digits.replace(/^0+/,'').replace(/^91(?=\d{10}$)/,'');
+if(phone.value!==digits)phone.value=digits;
+phone.maxLength=18;
+phone.pattern=india?'(?!(\\d)\\1{9})[6-9][0-9]{9}':'(?!0+$)[0-9]{6,15}';
+phone.title=india?'Please enter a valid 10-digit mobile number':'Please enter your phone number, digits only';
+}
+country.addEventListener('change',phoneRule);phone.addEventListener('input',phoneRule);phoneRule();
 }
 document.addEventListener('submit',function(e){
 e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();
 sendLead(e.target);
 return false;
 },true);
-document.addEventListener('click',function(e){
-var btn=e.target.closest('[type="submit"],button[type="submit"]');
-if(btn){var form=btn.closest('form');if(form){e.preventDefault();e.stopImmediatePropagation();sendLead(form)}}
-},true);
 function fixLinks(){
 document.querySelectorAll('a[href*="tel:"]').forEach(function(a){if(a.href.indexOf(PHONE)===-1)a.href='tel:+91'+PHONE});
 document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){if(a.href.indexOf(PHONE)===-1)a.href='https://wa.me/91'+PHONE});
 document.querySelectorAll('form').forEach(function(form){if(form.action.indexOf('void')===-1){form.action='javascript:void(0)';form.onsubmit=function(){return false}}});
 }
-document.addEventListener('DOMContentLoaded',function(){fixLinks();setTimeout(fixLinks,1000);setTimeout(fixLinks,3000);setTimeout(fixLinks,6000)});
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('form').forEach(setRules);fixLinks();setTimeout(fixLinks,1000);setTimeout(fixLinks,3000);setTimeout(fixLinks,6000)});
 })();
 </script>
     <title>Anika Piccadilly Punawale Luxurious 2 BHK for sell Punawale, Pune.</title>
